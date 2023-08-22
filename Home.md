@@ -4,7 +4,7 @@ La paginaciión es la obtención de ciertos resultados por medio del uso ciertos
 ## PagedList
 Esta clase que hereda de List y es genérica nos ayuda a establecer la lógica de skip/take, es decir, se establecen las páginas y sus elementos y permitirá seleccionar una página en específico. 
 
-La clase se muestra a continuación:
+La clase se muestra a continuación (C#):
 ```
 public class PagedList<T> : List<T>
 {
@@ -34,7 +34,7 @@ public class PagedList<T> : List<T>
 ## QueryParameters
 Para poder usar mejor la clase de PagedList debemos de establecer los parametros a usar del usuario, los cuales serían para establecer las páginas con las que se desea trabajar. La clase QueryParameters sería la clase base donde se establecen los elementos de páginas y ya se podrían crear más clases parameters para uso específico de distintos controllers.
 
-Clase QueryParameters:
+Clase QueryParameters (C#):
 ```
 public abstract class QueryStringParameters
 {
@@ -70,12 +70,12 @@ public PagedList<Owner> GetOwners(OwnerParameters ownerParameters)
 }
 ```
 
-En este fragmento de código vemos el uso de lógica para la construcción del equivalente a una "Consulta" donde se reciben owners con el método FindByCondition del repositorio genérico, al recibir el IQueryable buscamos por nombre específico y por último usamos el método de pagedList para transformarlo y devolver la lista paginada. Primero se sigue las restricciones de paginación propias (date y name) para después usar el ToPagedList para usar la paginación básica.
+En este fragmento de código del lenguaje C# vemos el uso de lógica para la construcción del equivalente a una "Consulta" donde se reciben owners con el método FindByCondition del repositorio genérico, al recibir el IQueryable buscamos por nombre específico y por último usamos el método de pagedList para transformarlo y devolver la lista paginada. Primero se sigue las restricciones de paginación propias (date y name) para después usar el ToPagedList para usar la paginación básica.
 
 # Filtrado
 El filtrado es un proceso que permite delimitar los resultados obtenidos por medio de una serie de definiciones de parametros, se diferencia de la busqueda dado que esta es más simple usando un único elemento (a menudo un string) para realizar la búsqueda, la filtración usa elementos distintos y que pueden ser mayores en cantidad para definir el resultado de la busqueda.
 
-Implementación en OwnerParameters:
+Implementación en OwnerParameters (C#):
 
 ```
 public class OwnerParameters : QueryStringParameters
@@ -86,7 +86,7 @@ public class OwnerParameters : QueryStringParameters
 }
 ```
 
-En el controlador se usa:
+En el controlador se usa (C#):
 ```
 if (!ownerParameters.ValidYearRange)
     {
@@ -94,7 +94,7 @@ if (!ownerParameters.ValidYearRange)
     }
 ```
 
-En OwnerRepository se añade el siguiente código:
+En OwnerRepository se añade el siguiente código (C#):
 ```
 var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearOfBirth &&
                                 o.DateOfBirth.Year <= ownerParameters.MaxYearOfBirth)
@@ -104,7 +104,7 @@ var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearO
 # Busqueda
 El método de busqueda es de los más básicos pero con altos niveles de usabilidad.
 
-Implementación en OwnerParameters:
+Implementación en OwnerParameters (C#):
 ```
 
 public class OwnerParameters : QueryStringParameters
@@ -116,7 +116,7 @@ public class OwnerParameters : QueryStringParameters
 }
 ```
 
-Implementación en OwnerRepository: 
+Implementación en OwnerRepository (C#): 
 ```
 public PagedList<Owner> GetOwners(OwnerParameters ownerParameters)
 {
@@ -138,7 +138,7 @@ private void SearchByName(ref IQueryable<Owner> owners, string ownerName)
 # Sorteo
 El sorteo se refiere al ordenamiento de datos, definido para que se ordene en una manera especificada.
 
-Implementación en QueryStringParameters:
+Implementación en QueryStringParameters (C#):
 ```
 public abstract class QueryStringParameters
 {
@@ -160,7 +160,7 @@ public abstract class QueryStringParameters
 }
 ```
 
-Implementación en OwnerParameters:
+Implementación en OwnerParameters (C#):
 ```
 public class OwnerParameters : QueryStringParameters
 {
@@ -175,7 +175,7 @@ public class OwnerParameters : QueryStringParameters
 }
 ```
 
-Implementación en AccountParameters:
+Implementación en AccountParameters (C#):
 ```
 public class AccountParameters : QueryStringParameters
 {
@@ -186,7 +186,7 @@ public class AccountParameters : QueryStringParameters
 }
 ```
 
-Implementación en OwnerRepository (el siguiente código ocupa el paquete System.Linq.Dynamic.Core ):
+Implementación en OwnerRepository (C#, el siguiente código ocupa el paquete System.Linq.Dynamic.Core):
 ```
 private void ApplySort(ref IQueryable<Owner> owners, string orderByQueryString)
 {
@@ -221,7 +221,7 @@ private void ApplySort(ref IQueryable<Owner> owners, string orderByQueryString)
 }
 ```
 
-Implementación en OwnersRepository:
+Implementación en OwnersRepository (C#):
 ```
 public PagedList<Owner> GetOwners(OwnerParameters ownerParameters)
 {
@@ -249,7 +249,7 @@ Para poder hacer el versionamiento de URL, se debe de distinguir las clases de C
 _[ApiVersion("1.0", Deprecated = false)]_
 _Route("api/v{version:apiVersion}/[controller]")_
 
-Como podemos observar en las líneas anteriores, especificamos por medio de ApiVersion la version a utilizar del controlador y junto a ella existe la opción de Deprecated para mostrar la información sobre si la versión en cuestión todavía posee soporte o no. Después de esto debemos de asegurarnos de inyectar los servicios en el program, a continuación se muestra un ejemplo:
+Como podemos observar en las líneas anteriores, especificamos por medio de ApiVersion la version a utilizar del controlador y junto a ella existe la opción de Deprecated para mostrar la información sobre si la versión en cuestión todavía posee soporte o no. Después de esto debemos de asegurarnos de inyectar los servicios en el program, a continuación se muestra un ejemplo (C#):
 
 ```
 builder_.Services.AddApiVersioning(options =>
@@ -275,6 +275,7 @@ En AddVersionedApiExplorer primero se establece el formato que se desea utilizar
 ## Versionamiento por Header, Query
 Estos métodos no requieren de las modificaciones realizadas en el ruteo como el método de versionamiento anterior. Unicamente su declaración en el program. Aquí se usa un ApiVersionReader que permite juntar múltiples tipos en caso de que se llegue a desear usar el versionamiento por múltiples medios de manera concurrente.
 
+Ejemplo en C#:
 ```
 builder_.Services.AddApiVersioning(options =>
 {
