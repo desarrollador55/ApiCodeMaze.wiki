@@ -5,7 +5,7 @@ La paginaciión es la obtención de ciertos resultados por medio del uso ciertos
 Esta clase que hereda de List y es genérica nos ayuda a establecer la lógica de skip/take, es decir, se establecen las páginas y sus elementos y permitirá seleccionar una página en específico. 
 
 La clase se muestra a continuación (C#):
-```csharp
+``` csharp
 public class PagedList<T> : List<T>
 {
     public int CurrentPage { get; private set; }
