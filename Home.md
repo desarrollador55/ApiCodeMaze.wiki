@@ -35,7 +35,7 @@ public class PagedList<T> : List<T>
 Para poder usar mejor la clase de PagedList debemos de establecer los parametros a usar del usuario, los cuales serían para establecer las páginas con las que se desea trabajar. La clase QueryParameters sería la clase base donde se establecen los elementos de páginas y ya se podrían crear más clases parameters para uso específico de distintos controllers.
 
 Clase QueryParameters (C#):
-```
+``` csharp
 public abstract class QueryStringParameters
 {
     const int maxPageSize = 50;
@@ -56,7 +56,7 @@ public abstract class QueryStringParameters
 ```
 
 ## Repository Logic
-```
+``` csharp
 public PagedList<Owner> GetOwners(OwnerParameters ownerParameters)
         {
             var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearOfBirth &&
@@ -77,7 +77,7 @@ El filtrado es un proceso que permite delimitar los resultados obtenidos por med
 
 Implementación en OwnerParameters (C#):
 
-```
+``` csharp
 public class OwnerParameters : QueryStringParameters
 {
     public uint MinYearOfBirth { get; set; }
@@ -87,7 +87,7 @@ public class OwnerParameters : QueryStringParameters
 ```
 
 En el controlador se usa (C#):
-```
+``` csharp
 if (!ownerParameters.ValidYearRange)
     {
         return BadRequest("Max year of birth cannot be less than min year of birth");
@@ -95,7 +95,7 @@ if (!ownerParameters.ValidYearRange)
 ```
 
 En OwnerRepository se añade el siguiente código (C#):
-```
+``` csharp
 var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearOfBirth &&
                                 o.DateOfBirth.Year <= ownerParameters.MaxYearOfBirth)
                             .OrderBy(on => on.Name);
@@ -105,8 +105,7 @@ var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearO
 El método de busqueda es de los más básicos pero con altos niveles de usabilidad.
 
 Implementación en OwnerParameters (C#):
-```
-
+``` csharp
 public class OwnerParameters : QueryStringParameters
 {
     public uint MinYearOfBirth { get; set; }
@@ -117,7 +116,7 @@ public class OwnerParameters : QueryStringParameters
 ```
 
 Implementación en OwnerRepository (C#): 
-```
+``` csharp
 public PagedList<Owner> GetOwners(OwnerParameters ownerParameters)
 {
     var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearOfBirth &&
@@ -139,7 +138,7 @@ private void SearchByName(ref IQueryable<Owner> owners, string ownerName)
 El sorteo se refiere al ordenamiento de datos, definido para que se ordene en una manera especificada.
 
 Implementación en QueryStringParameters (C#):
-```
+``` csharp
 public abstract class QueryStringParameters
 {
     const int maxPageSize = 50;
@@ -161,7 +160,7 @@ public abstract class QueryStringParameters
 ```
 
 Implementación en OwnerParameters (C#):
-```
+``` csharp
 public class OwnerParameters : QueryStringParameters
 {
     public OwnerParameters()
@@ -176,7 +175,7 @@ public class OwnerParameters : QueryStringParameters
 ```
 
 Implementación en AccountParameters (C#):
-```
+``` csharp
 public class AccountParameters : QueryStringParameters
 {
     public AccountParameters()
@@ -187,7 +186,7 @@ public class AccountParameters : QueryStringParameters
 ```
 
 Implementación en OwnerRepository (C#, el siguiente código ocupa el paquete System.Linq.Dynamic.Core):
-```
+``` csharp
 private void ApplySort(ref IQueryable<Owner> owners, string orderByQueryString)
 {
     if (!owners.Any())
@@ -222,7 +221,7 @@ private void ApplySort(ref IQueryable<Owner> owners, string orderByQueryString)
 ```
 
 Implementación en OwnersRepository (C#):
-```
+``` csharp
 public PagedList<Owner> GetOwners(OwnerParameters ownerParameters)
 {
     var owners = FindByCondition(o => o.DateOfBirth.Year >= ownerParameters.MinYearOfBirth &&
@@ -251,7 +250,7 @@ _Route("api/v{version:apiVersion}/[controller]")_
 
 Como podemos observar en las líneas anteriores, especificamos por medio de ApiVersion la version a utilizar del controlador y junto a ella existe la opción de Deprecated para mostrar la información sobre si la versión en cuestión todavía posee soporte o no. Después de esto debemos de asegurarnos de inyectar los servicios en el program, a continuación se muestra un ejemplo (C#):
 
-```
+``` csharp
 builder_.Services.AddApiVersioning(options =>
 {
     options.AssumeDefaultVersionWhenUnspecified = true;
@@ -276,7 +275,7 @@ En AddVersionedApiExplorer primero se establece el formato que se desea utilizar
 Estos métodos no requieren de las modificaciones realizadas en el ruteo como el método de versionamiento anterior. Unicamente su declaración en el program. Aquí se usa un ApiVersionReader que permite juntar múltiples tipos en caso de que se llegue a desear usar el versionamiento por múltiples medios de manera concurrente.
 
 Ejemplo en C#:
-```
+``` csharp
 builder_.Services.AddApiVersioning(options =>
 {
     options.AssumeDefaultVersionWhenUnspecified = true;
